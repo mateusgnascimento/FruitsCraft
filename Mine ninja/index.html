@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruitscraft Ninja</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <img id="custom-pointer" class="custom-pointer hidden" src="" alt="Cursor Espada">
+    <div class="bg-layer"></div>
+    <div id="flash-overlay" class="flash-overlay"></div>
+    <div class="screen-border"></div>
+
+    <main id="game-board" class="game-board">
+        
+        <div id="hud" class="hud hidden">
+            <div class="hud__box">Pontos: <span id="score" style="color: #f1c40f;">0</span></div>
+            <div class="hud__box">Vidas: <span id="lives" style="color: #e74c3c;">5</span></div>
+            <div class="hud__box">Moedas: <span id="coins-hud" style="color: #f39c12;">0</span></div>
+            <div class="hud__box">Recorde: <span id="high-score" style="color: #3498db;">0</span></div>
+            <div id="combo-container" class="hud__box combo-box" style="display: none;">Combo x<span id="combo"></span>!</div>
+            <div id="multiplier-container" class="hud__box multiplier-box" style="display: none;">4x PONTOS!</div>
+        </div>
+
+        <div id="effects-container" class="effects-container hidden"></div>
+
+        <div id="game-overlay" class="game-overlay">
+            <img src="./assets/logo.png" alt="Fruitscraft Ninja Logo" class="game-logo">
+            <div id="game-message" class="game-message"></div>
+            <div style="display: flex; gap: 20px;">
+                <button id="start-button" class="minecraft-btn">JOGAR</button>
+                <button id="btn-open-store-main" class="minecraft-btn" style="color: #f1c40f; border-color: #f39c12;">LOJA</button>
+            </div>
+        </div>
+
+        <div id="pause-menu" class="game-overlay hidden" style="z-index: 60;">
+            <h2 class="game-message" style="color: #fff;">JOGO PAUSADO</h2>
+            <div class="pause-content">
+                <button id="btn-resume" class="minecraft-btn">VOLTAR AO JOGO</button>
+                
+                <div class="settings-group">
+                    <label for="sens-slider">Sensibilidade (Alcance): <span id="sens-value">50</span>%</label>
+                    <input type="range" id="sens-slider" min="1" max="100" value="50" class="minecraft-slider">
+                </div>
+
+                <div class="settings-group">
+                    <button id="btn-music" class="minecraft-btn">MÚSICA: LIGADA</button>
+                </div>
+
+                <button id="btn-open-store-pause" class="minecraft-btn" style="color: #f1c40f; border-color: #f39c12;">LOJA DE ESPADAS</button>
+                <button id="btn-main-menu" class="minecraft-btn" style="background-color: #c0392b; border-color: #78281f;">MENU INICIAL</button>
+            </div>
+        </div>
+
+        <div id="store-menu" class="game-overlay hidden" style="z-index: 70;">
+            <h2 class="game-message" style="color: #f1c40f; margin-bottom: 10px;">LOJA DE ESPADAS</h2>
+            <div style="font-size: 2.5rem; color: white; text-shadow: 2px 2px 0 #000; margin-bottom: 30px;">
+                Suas Moedas: <span id="store-coins" style="color: #f39c12;">0</span>
+            </div>
+            
+            <div class="store-items" id="store-items-container">
+                </div>
+
+            <button id="btn-close-store" class="minecraft-btn" style="margin-top: 30px; background-color: #c0392b; border-color: #78281f;">FECHAR LOJA</button>
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
